@@ -1,0 +1,888 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ibrahima & Aminata · Mariage Élégance</title>
+    <!-- Google Fonts luxueux -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome 6 -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <!-- AOS (Animate on Scroll) pour animations fluides -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+    <style>
+      /* RESET ET STYLES DE BASE */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Montserrat", sans-serif;
+        background: #fcf8f5;
+        color: #2c2c2c;
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      /* TYPOGRAPHIE ÉLÉGANTE */
+      h1,
+      h2,
+      h3,
+      h4 {
+        font-family: "Cormorant Garamond", serif;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+      }
+
+      h2 {
+        font-size: clamp(2.5rem, 6vw, 4rem);
+        color: #b48b7c;
+        margin-bottom: 1.5rem;
+        position: relative;
+        display: inline-block;
+      }
+
+      h2:after {
+        content: "";
+        position: absolute;
+        bottom: -10px;
+        left: 0;
+        width: 80px;
+        height: 2px;
+        background: linear-gradient(90deg, #dcc2b5, #b48b7c);
+        border-radius: 2px;
+      }
+
+      .container {
+        max-width: 1300px;
+        margin: 0 auto;
+        padding: 0 30px;
+      }
+
+      /* ===== HERO SECTION AVEC IMAGE DE FOND LUXUEUSE ===== */
+      .hero {
+        min-height: 100vh;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: #fff;
+        background: url("https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=2070&auto=format&fit=crop")
+          center/cover no-repeat fixed;
+        background-blend-mode: overlay;
+      }
+
+      .hero:before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.25);
+        backdrop-filter: brightness(0.9) blur(2px);
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 2;
+        max-width: 900px;
+        padding: 3rem;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(12px);
+        border-radius: 30px 8px 30px 8px;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        box-shadow: 0 40px 60px -30px rgba(0, 0, 0, 0.5);
+        animation: fadeInUp 1.5s ease;
+      }
+      .hero-content h1 {
+        font-size: small;
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(40px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .hero h1 {
+        font-size: clamp(3.5rem, 12vw, 6.5rem);
+
+        font-weight: 700;
+        line-height: 1.1;
+        text-shadow: 2px 4px 15px rgba(0, 0, 0, 0.3);
+        letter-spacing: 4px;
+      }
+
+      .hero h1 span {
+        font-size: clamp(1.8rem, 4vw, 2.8rem);
+        font-family: "Montserrat", sans-serif;
+        font-weight: 300;
+        letter-spacing: 8px;
+        display: block;
+        margin-top: 0.8rem;
+        text-transform: uppercase;
+      }
+
+      .hero-date {
+        font-size: 1.6rem;
+        margin: 2rem 0;
+        font-weight: 300;
+        background: rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(5px);
+        display: inline-block;
+        padding: 0.8rem 2.5rem;
+        border-radius: 50px;
+        border: 1px solid rgba(255, 255, 255, 0.5);
+      }
+
+      /* AUDIO CACHÉ */
+      .love-song {
+        display: none;
+      }
+
+      /* MUSIQUE FLOTTANTE AMÉLIORÉE */
+      .music-control {
+        position: fixed;
+        bottom: 40px;
+        right: 40px;
+        z-index: 1000;
+        background: #fff;
+        width: 65px;
+        height: 65px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: 0 15px 30px rgba(180, 139, 124, 0.3);
+        transition: all 0.3s ease;
+        border: 2px solid #f3ded5;
+        color: #b48b7c;
+        font-size: 1.8rem;
+      }
+
+      .music-control:hover {
+        background: #b48b7c;
+        color: white;
+        transform: scale(1.1);
+        border-color: white;
+      }
+
+      /* SECTION HISTOIRE AVEC IMAGES */
+      .story-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+        margin: 60px 0;
+      }
+
+      .story-card {
+        background: white;
+        border-radius: 30px 10px 30px 10px;
+        overflow: hidden;
+        box-shadow: 0 25px 40px -20px rgba(0, 0, 0, 0.2);
+        transition: 0.4s;
+      }
+
+      .story-card:hover {
+        transform: translateY(-15px);
+        box-shadow: 0 35px 60px -20px #b48b7c;
+      }
+
+      .story-img {
+        height: 280px;
+        background-size: cover;
+        background-position: center;
+        transition: transform 0.6s;
+      }
+
+      .story-card:hover .story-img {
+        transform: scale(1.05);
+      }
+
+      .story-content {
+        padding: 25px 20px;
+        background: white;
+      }
+
+      .story-content h3 {
+        font-size: 1.8rem;
+        color: #b48b7c;
+        margin-bottom: 10px;
+      }
+
+      .story-content p {
+        color: #5f4e48;
+        font-weight: 300;
+      }
+
+      /* GALERIE PHOTOS IMMERSIVE */
+      .gallery-section {
+        background: #f4ece7;
+        padding: 80px 0;
+      }
+
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+        margin-top: 40px;
+      }
+
+      .gallery-item {
+        position: relative;
+        border-radius: 25px 8px 25px 8px;
+        overflow: hidden;
+        aspect-ratio: 1/1;
+        cursor: pointer;
+        box-shadow: 0 15px 25px -10px rgba(0, 0, 0, 0.2);
+      }
+
+      .gallery-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.8s;
+      }
+
+      .gallery-item:hover img {
+        transform: scale(1.1);
+      }
+
+      .gallery-overlay {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: linear-gradient(
+          to top,
+          rgba(180, 139, 124, 0.9),
+          transparent
+        );
+        color: white;
+        padding: 20px;
+        transform: translateY(100%);
+        transition: transform 0.4s;
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.3rem;
+      }
+
+      .gallery-item:hover .gallery-overlay {
+        transform: translateY(0);
+      }
+
+      /* COUPLE PRESENTATION AVEC PHOTOS */
+      .couple-section {
+        padding: 100px 0;
+        background: white;
+      }
+
+      .couple-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 50px;
+        align-items: center;
+      }
+
+      .couple-photo {
+        border-radius: 40px 10px 40px 10px;
+        overflow: hidden;
+        box-shadow: 0 30px 50px -20px #b48b7c;
+        height: 700px;
+      }
+
+      .couple-photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .couple-text {
+        padding: 30px;
+      }
+
+      .couple-text h3 {
+        font-size: 2.8rem;
+        color: #b48b7c;
+        margin-bottom: 20px;
+      }
+
+      /* TIMELINE LUXE */
+      .timeline {
+        position: relative;
+        padding: 40px 0;
+      }
+
+      .timeline-item {
+        display: flex;
+        gap: 40px;
+        margin-bottom: 60px;
+        align-items: center;
+      }
+
+      .timeline-year {
+        font-size: 3rem;
+        font-family: "Cormorant Garamond", serif;
+        font-weight: 700;
+        color: #b48b7c;
+        min-width: 150px;
+        text-align: right;
+      }
+
+      .timeline-content {
+        flex: 1;
+        background: #fff5f0;
+        padding: 25px 35px;
+        border-radius: 30px 10px 30px 10px;
+        border-left: 5px solid #b48b7c;
+        box-shadow: 0 10px 25px rgba(180, 139, 124, 0.1);
+      }
+
+      /* INFOS PRATIQUES STYLÉES */
+      .info-cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+        margin: 50px 0;
+      }
+
+      .info-card {
+        background: white;
+        padding: 35px 25px;
+        border-radius: 30px 8px 30px 8px;
+        text-align: center;
+        box-shadow: 0 20px 35px -15px #dcc2b5;
+        border: 1px solid #f3e1d9;
+        transition: 0.3s;
+      }
+
+      .info-card:hover {
+        transform: translateY(-10px);
+        border-color: #b48b7c;
+      }
+
+      .info-card i {
+        font-size: 2.8rem;
+        color: #b48b7c;
+        margin-bottom: 20px;
+      }
+
+      .info-card h3 {
+        font-size: 1.8rem;
+        margin-bottom: 15px;
+      }
+
+      /* RSVP BOUTON */
+      .rsvp-section {
+        background: linear-gradient(135deg, #f4e3dd, #fae9e2);
+        padding: 80px 0;
+        text-align: center;
+      }
+
+      .rsvp-btn {
+        background: #b48b7c;
+        color: white;
+        border: none;
+        padding: 18px 50px;
+        font-size: 1.5rem;
+        border-radius: 60px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: 0.3s;
+        box-shadow: 0 20px 30px -10px #b48b7c;
+        border: 2px solid #f3ded5;
+        margin-top: 30px;
+        display: inline-block;
+        text-decoration: none;
+      }
+
+      .rsvp-btn:hover {
+        background: #9a6f60;
+        transform: scale(1.05);
+        box-shadow: 0 25px 40px -10px #9a6f60;
+      }
+
+      /* FOOTER ÉLÉGANT */
+      footer {
+        background: #2c211d;
+        color: #e6d3cb;
+        padding: 50px 0;
+        text-align: center;
+        border-radius: 80px 80px 0 0;
+      }
+
+      .footer-hearts {
+        color: #b48b7c;
+        font-size: 1.5rem;
+        margin: 20px 0;
+      }
+
+      /* RESPONSIVE */
+      @media (max-width: 1000px) {
+        .story-grid,
+        .gallery-grid,
+        .info-cards {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .couple-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 700px) {
+        .story-grid,
+        .gallery-grid,
+        .info-cards {
+          grid-template-columns: 1fr;
+        }
+        .timeline-item {
+          flex-direction: column;
+          gap: 10px;
+        }
+        .timeline-year {
+          text-align: left;
+        }
+      }
+    </style>
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+  </head>
+  <body>
+    <!-- AUDIO AVEC AUTOPLAY (chanson romantique) -->
+    <audio id="loveAudio" loop preload="auto">
+      <source
+        src="Ashs The Best  - Aras (Official Lyric Video).mp3"
+        type="audio/mp3"
+      />
+      <!-- SoundHelix Song 14 - douce ballade romantique -->
+    </audio>
+
+    <!-- BOUTON MUSIQUE FLOTTANT -->
+    <div class="music-control" id="musicToggle">
+      <i class="fas fa-music" id="musicIcon"></i>
+    </div>
+
+    <!-- HERO SECTION AVEC IMAGE LUXE -->
+    <section class="hero" id="accueil">
+      <div class="hero-content" data-aos="fade-up" data-aos-duration="1500">
+        <h1>
+          Ibrahima & Aminata
+          <span>Mariage</span>
+        </h1>
+        <div class="hero-date">
+          <i class="far fa-calendar-alt"></i> 19 Juillet 2025
+        </div>
+        <p
+          style="
+            font-size: 1.3rem;
+            max-width: 600px;
+            margin: 0 auto;
+            font-weight: 300;
+          "
+        >
+          Nous vous invitons à célébrer notre amour dans l'élégance et la joie
+        </p>
+        <div style="margin-top: 40px">
+          <a
+            href="#histoire"
+            style="
+              background: white;
+              color: #b48b7c;
+              padding: 12px 35px;
+              border-radius: 40px;
+              text-decoration: none;
+              font-weight: 600;
+              margin-right: 15px;
+            "
+            >Découvrir</a
+          >
+          <a
+            href="#rsvp"
+            style="
+              background: transparent;
+              color: white;
+              padding: 12px 35px;
+              border-radius: 40px;
+              text-decoration: none;
+              font-weight: 600;
+              border: 2px solid white;
+            "
+            >RSVP</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION HISTOIRE AVEC PHOTOS -->
+    <section id="histoire" style="padding: 100px 0">
+      <div class="container">
+        <h2 data-aos="fade-right">Notre histoire d'amour</h2>
+        <div class="story-grid">
+          <div class="story-card" data-aos="flip-left" data-aos-delay="100">
+            <div
+              class="story-img"
+              style="
+                background-image: url(&quot;https://res.cloudinary.com/dlsbzldfn/image/upload/v1771182736/8f0bc032-b932-477a-8c11-406ff3b2d255_q0cbcp.jpg&quot;);
+              "
+            ></div>
+            <div class="story-content">
+              <h3>La rencontre</h3>
+              <p>
+                2022 · Ndayane. Une connexion rapide, un sourire échangé, une
+                évidence.
+              </p>
+            </div>
+          </div>
+          <div class="story-card" data-aos="flip-left" data-aos-delay="200">
+            <div
+              class="story-img"
+              style="
+                background-image: url(&quot;https://res.cloudinary.com/dlsbzldfn/image/upload/v1771182735/832af7dd-049a-46fb-abfb-1946a61172a0_vhdkyk.jpg&quot;);
+              "
+            ></div>
+            <div class="story-content">
+              <h3>Les fiançailles</h3>
+              <p>2024 · Au Sénégal, jour de la Saint Valentin.</p>
+            </div>
+          </div>
+          <div class="story-card" data-aos="flip-left" data-aos-delay="300">
+            <div
+              class="story-img"
+              style="
+                background-image: url(&quot;https://res.cloudinary.com/dlsbzldfn/image/upload/v1771182767/ebe1e043-a809-41a5-a041-69809bc3f014_abjlmc.jpg&quot;);
+              "
+            ></div>
+            <div class="story-content">
+              <h3>La demande</h3>
+              <p>
+                2025 · Un trés beau jour, au coucher du soleil, il a dit
+                "Aminata, épouse-moi".
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION COUPLE AVEC PHOTOS -->
+    <section class="couple-section">
+      <div class="container">
+        <div class="couple-grid">
+          <div class="couple-photo" data-aos="fade-right">
+            <img
+              src="https://res.cloudinary.com/dlsbzldfn/image/upload/v1771186923/9a4cfa73-64c3-43b1-a7a6-2924ad70bbe3_oqc9hg.jpg"
+              alt="Ibrahima"
+            />
+          </div>
+          <div class="couple-text" data-aos="fade-left">
+            <h3>Ibrahima</h3>
+            <p style="font-size: 1.2rem">
+              La première fois que je l’ai prise dans mes bras, un simple câlin
+              a suffi pour lier mon cœur au sien. Depuis cet instant, quelque
+              chose en moi lui appartient, comme si je n’avais jamais su aimer
+              autrement. Car j’ai senti mon cœur se poser sur elle sans demander
+              la permission et je me suis attaché comme si c’était une évidence.
+            </p>
+            <p style="margin-top: 20px">
+              <i class="fas fa-laptop" style="color: #b48b7c"></i> Dévelopeur
+              web· <i class="fa-solid fa-futbol"></i></i> Passionné de foot
+            </p>
+          </div>
+        </div>
+        <div class="couple-grid" style="margin-top: 80px">
+          <div class="couple-text" data-aos="fade-right">
+            <h3>Aminata</h3>
+            <p style="font-size: 1.2rem">
+              Après notre rencontre, il a complètement capté mon attention,
+              d’une manière aussi naturelle qu’inattendue. Son regard, ses mots
+              et sa présence ont laissé une empreinte qui ne m’a plus quittée.
+              Depuis ce jour, il occupe mes pensées bien plus que je ne l’aurais
+              imaginé.
+            </p>
+            <p style="margin-top: 20px">
+              <i class="fas fa-graduation-cap" style="color: #b48b7c"></i>
+              Etudiante · <i class="fas fa-book"></i> Lecteur passionné
+            </p>
+          </div>
+          <div class="couple-photo" data-aos="fade-left">
+            <img
+              src="https://res.cloudinary.com/dlsbzldfn/image/upload/v1771182782/c7bd2cbc-e362-4b8c-a4b7-205888dbf2db_dkxata.jpg"
+              alt="Aminata"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIMELINE DÉTAILLÉE -->
+    <section style="background: #fcf3ee; padding: 80px 0">
+      <div class="container">
+        <h2 data-aos="fade-right">Moments clés</h2>
+        <div class="timeline">
+          <div class="timeline-item" data-aos="fade-up">
+            <div class="timeline-year">2022</div>
+            <div class="timeline-content">
+              <strong>Rencontre à Ndayane</strong> — Ibrahima venais pour
+              regarder un tournois de lutte traditionnelle, il a trouvé l'amour.
+            </div>
+          </div>
+          <div class="timeline-item" data-aos="fade-up" data-aos-delay="100">
+            <div class="timeline-year">2024</div>
+            <div class="timeline-content">
+              <strong>Fiançailles surpris</strong> Jour de Saint Valentin ,
+              premiers engagements.
+            </div>
+          </div>
+          <div class="timeline-item" data-aos="fade-up" data-aos-delay="200">
+            <div class="timeline-year">2025</div>
+            <div class="timeline-content">
+              <strong>Demande en mariage</strong> — Bague cachée dans un box, un
+              oui éternel.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALERIE PHOTOS IMMERSIVE -->
+    <section class="gallery-section">
+      <div class="container">
+        <h2 data-aos="fade-right">Souvenirs en images</h2>
+        <div class="gallery-grid">
+          <div class="gallery-item" data-aos="zoom-in" data-aos-delay="0">
+            <img
+              src="https://res.cloudinary.com/dlsbzldfn/image/upload/v1771182738/7dd488b6-4d9a-49c5-b89e-b60addcf0bbb_tcgwbq.jpg"
+              alt="Mariage"
+            />
+            <div class="gallery-overlay">Fiançailles</div>
+          </div>
+          <div class="gallery-item" data-aos="zoom-in" data-aos-delay="100">
+            <img
+              src="https://res.cloudinary.com/dlsbzldfn/image/upload/v1771182767/77eb159e-dd66-456f-92e5-dee55b3f26c1_zhthqe.jpg"
+              alt="Couple"
+            />
+            <div class="gallery-overlay">Voyage à Zanzibar</div>
+          </div>
+          <div class="gallery-item" data-aos="zoom-in" data-aos-delay="200">
+            <img
+              src="https://res.cloudinary.com/dlsbzldfn/image/upload/v1771182755/b7a79037-3e2a-4470-abc3-4af48c3eb66c_fxjwkb.jpg"
+              alt="Décoration"
+            />
+            <div class="gallery-overlay">Préparatifs</div>
+          </div>
+          <div class="gallery-item" data-aos="zoom-in" data-aos-delay="300">
+            <img
+              src="https://res.cloudinary.com/dlsbzldfn/image/upload/v1771182772/17bde57b-9130-440b-9756-8c709246bb3f_nsnnrs.jpg"
+              alt="Plage"
+            />
+            <div class="gallery-overlay">Demande à Saly</div>
+          </div>
+          <div class="gallery-item" data-aos="zoom-in" data-aos-delay="400">
+            <img
+              src="https://res.cloudinary.com/dlsbzldfn/image/upload/v1771182767/ebe1e043-a809-41a5-a041-69809bc3f014_abjlmc.jpg"
+              alt="Famille"
+            />
+            <div class="gallery-overlay">Famille réunie</div>
+          </div>
+          <div class="gallery-item" data-aos="zoom-in" data-aos-delay="500">
+            <img
+              src="https://res.cloudinary.com/dlsbzldfn/image/upload/v1771182742/cab1a726-2d14-4007-b8d7-d012ed522b8d_ikojvp.jpg"
+              alt="Mariage"
+            />
+            <div class="gallery-overlay">Notre jour J</div>
+          </div>
+          <div class="gallery-item" data-aos="zoom-in" data-aos-delay="600">
+            <img
+              src="https://res.cloudinary.com/dlsbzldfn/image/upload/v1771182736/8f0bc032-b932-477a-8c11-406ff3b2d255_q0cbcp.jpg"
+              alt="Soirée"
+            />
+            <div class="gallery-overlay">Soirée dansante</div>
+          </div>
+          <div class="gallery-item" data-aos="zoom-in" data-aos-delay="700">
+            <img
+              src="https://res.cloudinary.com/dlsbzldfn/image/upload/v1771182727/89f68ce3-47c5-4958-a5cd-ced291d8e8d0_tt1qxj.jpg"
+              alt="Décoration"
+            />
+            <div class="gallery-overlay">Détails romantiques</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INFOS PRATIQUES CARTES -->
+    <section style="padding: 100px 0">
+      <div class="container">
+        <h2 data-aos="fade-right">Informations pratiques</h2>
+        <div class="info-cards">
+          <div class="info-card" data-aos="flip-up">
+            <i class="fas fa-mosque"></i>
+            <h3>Cérémonie</h3>
+            <p>Grande Mosquée de Ndayane<br />17h00</p>
+          </div>
+          <div class="info-card" data-aos="flip-up" data-aos-delay="100">
+            <i class="fas fa-glass-cheers"></i>
+            <h3>Cocktail</h3>
+            <p>A la maison de Ibrahima<br />19h00</p>
+          </div>
+          <div class="info-card" data-aos="flip-up" data-aos-delay="200">
+            <i class="fas fa-utensils"></i>
+            <h3>Dîner</h3>
+            <p>Place publique de Ndayane · 21h30<br />Tenue africaine</p>
+          </div>
+        </div>
+        <div style="text-align: center; margin-top: 50px">
+          <p>
+            <i class="fas fa-bus"></i> Navettes gratuites depuis Kelle (départ
+            16h30)
+          </p>
+          <p><i class="fas fa-phone-alt"></i> Contact : +221 77 584 95 70</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- RSVP SECTION -->
+    <section class="rsvp-section" id="rsvp">
+      <div class="container">
+        <h2 style="color: #2c211d; display: block" data-aos="zoom-in">
+          Réservez votre présence
+        </h2>
+        <p
+          style="font-size: 1.3rem; max-width: 700px; margin: 0 auto"
+          data-aos="fade-up"
+        >
+          Nous serions ravis de partager ce jour avec vous. Merci de confirmer
+          avant le 30 juin 2025.
+        </p>
+        <a href="#" class="rsvp-btn" data-aos="zoom-in" data-aos-delay="200"
+          ><i class="far fa-check-circle"></i> Confirmer ma présence</a
+        >
+      </div>
+    </section>
+
+    <!-- LISTE DE MARIAGE ÉLÉGANTE -->
+    <section style="padding: 80px 0; background: white">
+      <div class="container">
+        <h2 data-aos="fade-right">Liste de mariage</h2>
+        <div
+          style="
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 40px;
+          "
+        >
+          <div class="info-card" style="flex: 1 1 250px" data-aos="fade-up">
+            <i class="fas fa-umbrella-beach"></i>
+            <h3>Voyage de noces</h3>
+            <p>Les Maldives ou Zanzibar ? Participez à notre rêve.</p>
+          </div>
+          <div
+            class="info-card"
+            style="flex: 1 1 250px"
+            data-aos="fade-up"
+            data-aos-delay="100"
+          >
+            <i class="fas fa-home"></i>
+            <h3>Maison douce</h3>
+            <p>Un coup de pouce pour notre futur intérieur.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="container">
+        <h2
+          style="
+            color: #f3ded5;
+            display: block;
+            text-align: center;
+            margin-bottom: 20px;
+          "
+        >
+          Ibrahima & Aminata
+        </h2>
+        <div class="footer-hearts">
+          <i class="fas fa-heart"></i> <i class="fas fa-heart"></i>
+          <i class="fas fa-heart"></i>
+        </div>
+        <p>19 Juillet 2025 · Ndayane, Sénégal</p>
+        <p style="margin-top: 30px; opacity: 0.8">
+          © 2025 - Fait avec amour pour célébrer l'amour éternel
+        </p>
+      </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+      AOS.init({
+        duration: 1000,
+        once: true,
+        offset: 100,
+      });
+
+      // GESTION MUSIQUE
+      const audio = document.getElementById("loveAudio");
+      const toggleBtn = document.getElementById("musicToggle");
+      const icon = document.getElementById("musicIcon");
+
+      audio.volume = 0.3;
+
+      function playAudio() {
+        audio.play().catch((e) => console.log("Autoplay bloqué"));
+      }
+
+      // Tentative autoplay au chargement
+      window.addEventListener("load", function () {
+        playAudio();
+      });
+
+      // Bascule play/pause
+      toggleBtn.addEventListener("click", function () {
+        if (audio.paused) {
+          audio.play();
+          icon.classList.remove("fa-music");
+          icon.classList.add("fa-volume-high");
+        } else {
+          audio.pause();
+          icon.classList.remove("fa-volume-high");
+          icon.classList.add("fa-music");
+        }
+      });
+
+      // Mise à jour icône selon état
+      audio.addEventListener("play", function () {
+        icon.classList.remove("fa-music");
+        icon.classList.add("fa-volume-high");
+      });
+      audio.addEventListener("pause", function () {
+        icon.classList.remove("fa-volume-high");
+        icon.classList.add("fa-music");
+      });
+    </script>
+  </body>
+</html>
